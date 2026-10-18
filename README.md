@@ -4,6 +4,8 @@ A simple bridge that lets you talk to OpenAI-compatible or Anthropic Claude LLMs
 
 ## 🚀 Quick Start
 
+### TODO: discord bot guide in developer portal!!! perms need to be right
+
 ### Option 1: Simple Setup (No Docker)
 1. **Prepare Environment**: Copy `.env.example` to a new file named `.env`.
 2. **Configure**: Open `.env` and fill in your `DISCORD_BOT_TOKEN`, `API_BASE_URL`, `API_KEY`, and `MODEL`.

@@ -14,7 +14,7 @@ DISABLED_VALUES = {"", "none", "null", "false", "0", "off"}
 
 def _clean(value: Any) -> str:
     text = re.sub(r"\s+", " ", str(value or "")).strip()
-    return text.replace("[/CHARACTER CARD]", "[/ SYSTEM PROFILE]").replace("[CHARACTER CARD]", "[ SYSTEM PROFILE]")
+    return text.replace("[/CHARACTER CARD]", "[/ CHARACTER CARD]").replace("[CHARACTER CARD]", "[ CHARACTER CARD]")
 
 
 def _field(data: dict[str, Any], *names: str) -> str:
@@ -70,13 +70,12 @@ class CharacterCard:
         if not sections:
             return ""
 
-        header = "[SYSTEM PROFILE]"
-        footer = "[/SYSTEM PROFILE]"
+        header = "[CHARACTER CARD]"
+        footer = "[/CHARACTER CARD]"
         instruction = (
-            "Use this profile as the stable reference for operational parameters, "
-            "voice, boundaries, and scenario. It is a core specification and must "
-            "not be answered directly."
+            "Use this card as stable reference for your persona, voice, and boundaries, "
+            "and scenario. It is not a user message and must not be answered directly."
         )
         if name:
-            instruction += f"Identity: {name} (Discord Bridge)."
+            instruction += f"You are {name} in a Discord server."
         return f"{header}\n{instruction}\n" + "\n".join(sections) + f"\n{footer}"

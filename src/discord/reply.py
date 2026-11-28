@@ -34,7 +34,6 @@ def queue_reply(chat_id: str, content: str) -> dict:
             "content": entry["content"],
             "timestamp": now,
             "status": "completed",
-            "_platform": "discord",
             "_delivery": "queued",
         },
         CHAT_ARCHIVE_ROOT,

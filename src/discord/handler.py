@@ -201,7 +201,6 @@ async def _message_first_loop() -> None:
             "content": _message_first_prompt(),
             "status": "pending",
             "timestamp": now,
-            "_platform": "discord",
             "_message_id": _next_message_first_id(chat_id),
             "_author_id": "MESSAGE_FIRST_TIMER",
             "_author_name": "MESSAGE_FIRST_TIMER",
@@ -296,13 +295,11 @@ async def on_message(message):
         "content": _sanitize_discord_text(message.content),
         "status": "pending",
         "timestamp": datetime.now(timezone.utc).isoformat(),
-        "_platform": "discord",
         "_message_id": str(message.id),
         "_author_id": author_id,
         "_author_name": sanitize_injection(message.author.display_name),
         "_author_is_bot": bool(message.author.bot),
         "_is_primary_user": is_primary_user,
-        **_guild_channel_metadata(message.guild, message.channel),
     }
     if is_primary_user:
         msg_entry["_primary_user_name"] = HUMAN

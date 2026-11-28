@@ -33,8 +33,6 @@ def queue_reply(chat_id: str, content: str) -> dict:
             "role": "assistant",
             "content": entry["content"],
             "timestamp": now,
-            "status": "completed",
-            "_delivery": "queued",
         },
         CHAT_ARCHIVE_ROOT,
         CHAT_ARCHIVE_MAX_LINES,

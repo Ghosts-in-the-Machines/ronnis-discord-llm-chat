@@ -49,18 +49,14 @@ def _conversation_context(messages: list[dict[str, Any]]) -> dict[str, str]:
 def _format_transcript_line(
     msg: dict[str, Any],
     include_author_id: bool,
-    conversation_context: dict[str, str],
 ) -> str:
     speaker = _speaker_kind(msg)
     author = msg.get("_author_name") or speaker
-    status = msg.get("status", "unknown")
     body = str(msg.get("content", ""))
     parts = ["discord_event", f"speaker={_tag_value(speaker)}", f"name={_tag_value(author)}"]
     if include_author_id:
         author_id = msg.get("_author_id") or "unknown"
-        parts.extend([f"user_id={_tag_value(author_id)}", f"status={_tag_value(status)}"])
-    elif status != "unknown":
-        parts.append(f"status={_tag_value(status)}")
+        parts.extend([f"user_id={_tag_value(author_id)}"])
     return "".join(f"[{part}]" for part in parts) + f" {body}"
 
 
@@ -81,7 +77,7 @@ def build_discord_prompt(
     transcript_lines = []
     conversation_context = _conversation_context(messages)
     for msg in messages:
-        transcript_lines.append(_format_transcript_line(msg, include_author_id, conversation_context))
+        transcript_lines.append(_format_transcript_line(msg, include_author_id))
 
     transcript = "\n".join(transcript_lines)
     reference_blocks = [f"Discord chat_id: {chat_id}"]
